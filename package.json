@@ -1,0 +1,71 @@
+{
+  "name": "carlogato-games",
+  "version": "1.0.0",
+  "description": "Juegos interactivos para TikTok LIVE de CarloGato",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --publish never",
+    "release": "electron-builder --win --publish always"
+  },
+  "author": "CarloGato",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "three": "^0.160.0",
+    "@fontsource/lilita-one": "^5.3.1",
+    "@fontsource/inter": "^5.3.1"
+  },
+  "productName": "CarloGato Games",
+  "build": {
+    "appId": "com.carlogato.games",
+    "productName": "CarloGato Games",
+    "asar": false,
+    "files": [
+      "main.js",
+      "preload.js",
+      "updater.html",
+      "web/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "artifactName": "CarloGato-Games-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "CarloGato Games",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "Srcarlogato",
+        "repo": "carlogato-games",
+        "releaseType": "release"
+      }
+    ]
+  }
+}
