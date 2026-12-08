@@ -1,7 +1,8 @@
 name: Publicar versión
 on:
   push:
-    tags: ['v*']
+    branches: [main]
+    paths: ['package.json']
   workflow_dispatch:
 permissions:
   contents: write
@@ -10,11 +11,21 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
       - run: npm ci
+      - name: Crear la etiqueta de la versión
+        shell: bash
+        run: |
+          V=$(node -p "require('./package.json').version")
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git tag "v$V" 2>/dev/null || true
+          git push origin "v$V" 2>/dev/null || true
       - name: Compilar instalador y publicar actualización
         run: npx electron-builder --win --publish always
         env:
