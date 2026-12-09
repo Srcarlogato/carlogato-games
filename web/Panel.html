@@ -196,6 +196,8 @@ const GAMES = [
     tags: ['3D', 'Regalos', 'Likes', 'Follows', 'Comentarios'],
     tests: [
       { label:'🌹 Rose', giftName:'Rose', giftId:5655, kind:'dirt' },
+      { label:'🐶 10 Rosas', giftName:'Rose', giftId:5655, count:10, user:'perrito_fan', kind:'dirt' },
+      { label:'🐱 GG', giftName:'GG', giftId:0, user:'gatica', kind:'dirt' },
       { label:'🍩 Doughnut', giftName:'Doughnut', giftId:5879, kind:'dirt' },
       { label:'🕶️ Sunglasses', giftName:'Sunglasses', giftId:5509, kind:'dirt' },
       { label:'🌌 Galaxy', giftName:'Galaxy', giftId:11046, kind:'dirt' },
@@ -276,7 +278,7 @@ function renderGames(){
           const w = wasOpen ? gameWins[g.id] : openGame(g);
           const send = ()=> t.event
             ? w.postMessage({ type:'panel-test-event', event:t.event, data:Object.assign({}, t.data, t.event==='chat' ? { uniqueId:'fan_'+Math.floor(Math.random()*9999) } : {}) }, '*')
-            : w.postMessage({ type:'panel-test-gift', giftName:t.giftName, giftId:t.giftId, user:'prueba' }, '*');
+            : w.postMessage({ type:'panel-test-gift', giftName:t.giftName, giftId:t.giftId, count:t.count || 1, user:t.user || 'prueba' }, '*');
           if (wasOpen) send(); else setTimeout(send, 3000);
         };
         row.appendChild(b);
