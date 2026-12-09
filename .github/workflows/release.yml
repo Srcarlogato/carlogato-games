@@ -26,6 +26,9 @@ jobs:
           git config user.email "github-actions@users.noreply.github.com"
           git tag "v$V" 2>/dev/null || true
           git push origin "v$V" 2>/dev/null || true
+          gh release view "v$V" >/dev/null 2>&1 || gh release create "v$V" --title "$V" --notes "Versión $V de Cole Games"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Compilar instalador y publicar actualización
         run: npx electron-builder --win --publish always
         env:
