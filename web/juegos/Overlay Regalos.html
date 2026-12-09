@@ -61,7 +61,7 @@ const PRESETS = {
     actions: {
       bucket:{name:'Cubo de agua sucia',kind:'dirt'}, crumbs:{name:'Migas con tu nombre',kind:'dirt'}, cart:{name:'Carro que derrapa',kind:'dirt'},
       rain:{name:'Lluvia de basura',kind:'dirt'}, tornado:{name:'Tornado de polvo',kind:'dirt'}, display:{name:'Expositor que se vuelca',kind:'dirt'},
-      volcano:{name:'Volcán de basura',kind:'dirt'}, truck:{name:'Camión de la basura',kind:'dirt'}, sock:{name:'Calcetín en el cepillo',kind:'dirt'},
+      volcano:{name:'Volcán de basura',kind:'dirt'}, dog:{name:'Perro haciendo popó',kind:'dirt'}, cats:{name:'Lluvia de gatos',kind:'dirt'}, truck:{name:'Camión de la basura',kind:'dirt'}, sock:{name:'Calcetín en el cepillo',kind:'dirt'},
       minibots:{name:'Mini robots',kind:'help'}, scrubber:{name:'Fregadora industrial',kind:'help'}, foam:{name:'Espuma limpiadora',kind:'help'},
       turbo:{name:'Turbo',kind:'help'}, reset:{name:'Empezar de nuevo',kind:'special'},
     },
@@ -69,7 +69,7 @@ const PRESETS = {
     defaults: {
       wsUrl:'ws://localhost:21213/',
       gifts:[
-        {gift:'Rose',id:'5655',action:'bucket',on:true},{gift:'Ice Cream Cone',id:'5827',action:'minibots',on:true},
+        {gift:'Rose',id:'5655',action:'bucket',on:true},{gift:'Rose',id:'5655',action:'dog',every:10,on:true},{gift:'GG',id:'',action:'cats',on:true},{gift:'Ice Cream Cone',id:'5827',action:'minibots',on:true},
         {gift:'TikTok',id:'',action:'sock',on:true},{gift:'Finger Heart',id:'',action:'turbo',on:true},
         {gift:'Doughnut',id:'5879',action:'cart',on:true},{gift:'Perfume',id:'5658',action:'scrubber',on:true},
         {gift:'Sunglasses',id:'5509',action:'display',on:true},{gift:'Hearts',id:'5586',action:'foam',on:true},
@@ -106,6 +106,9 @@ document.querySelector('#tag .s').textContent = P.title;
 const EMOJI = { 'rose':'🌹','ice cream cone':'🍦','tiktok':'🎵','finger heart':'🫰','doughnut':'🍩','perfume':'🧴','sunglasses':'🕶️','hearts':'💕','galaxy':'🌌','gerry the giraffe':'🦒','lion':'🦁' };
 
 let cfg = load(KEY) || DEFAULT;
+if (GAME === 'aspiradora' && cfg.gifts && !cfg.animalsV1){ cfg.animalsV1 = true; // agrega el perro y los gatos a configuraciones viejas
+  if (!cfg.gifts.some(g=>g.action==='dog')) cfg.gifts.splice(1, 0, {gift:'Rose',id:'5655',action:'dog',every:10,on:true});
+  if (!cfg.gifts.some(g=>g.action==='cats')) cfg.gifts.splice(2, 0, {gift:'GG',id:'',action:'cats',on:true}); }
 let pics = load(PICS) || {};
 function load(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } }
 function save(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
@@ -114,7 +117,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'
 function items(){
   const short = n => n >= 1000 ? (Math.round(n/100)/10).toString().replace('.0','') + 'K' : String(n);
   const suf = g => GAME !== 'podadora' || !g.amount ? '' : ['mower','grow','cutnow'].includes(g.action) ? ' ' + short(g.amount) : ['turbo','blade','shield','tangle','rain'].includes(g.action) ? ' ' + g.amount + 's' : g.action === 'sheep' ? ' ×' + g.amount : '';
-  const out = cfg.gifts.filter(g=>g.on && ACTIONS[g.action]).map(g=>({ key:(g.gift||'').toLowerCase(), id:String(g.id||''), label:g.gift, act:{ name: ACTIONS[g.action].name + suf(g), kind: ACTIONS[g.action].kind } }));
+  const out = cfg.gifts.filter(g=>g.on && ACTIONS[g.action]).map(g=>({ key:(g.gift||'').toLowerCase(), id:String(g.id||''), label:((Number(g.every)||1) > 1 ? g.every + '× ' : '') + g.gift, act:{ name: ACTIONS[g.action].name + suf(g), kind: ACTIONS[g.action].kind } }));
   if (cfg.likesEvery > 0 && ACTIONS[cfg.likesAction]) out.push({ key:'_likes', label: cfg.likesEvery + ' LIKES', act:ACTIONS[cfg.likesAction], emoji:'❤️' });
   if (cfg.followAction && ACTIONS[cfg.followAction]) out.push({ key:'_follow', label:'SEGUIR', act:ACTIONS[cfg.followAction], emoji:'➕' });
   if (cfg.commentCrumbs || cfg.commentCut) out.push({ key:'_chat', label:'COMENTAR', act:{ name:P.commentLabel, kind: ACTIONS[P.commentAction].kind }, emoji:'💬' });
