@@ -1,6 +1,6 @@
 {
   "name": "carlogato-games",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Cole Games - juegos interactivos para TikTok LIVE",
   "main": "main.js",
   "scripts": {
